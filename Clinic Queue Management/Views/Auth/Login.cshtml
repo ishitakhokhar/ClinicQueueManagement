@@ -1,0 +1,26 @@
+﻿@model Clinic_Queue_Management.Models.UserModel
+
+<form class="row g-3 needs-validation" asp-action="Login" asp-controller="Auth">
+
+    <div class="col-12">
+        <label for="yourUsername" class="form-label">Email</label>
+        <div class="input-group has-validation">
+            <span class="input-group-text" id="inputGroupPrepend"></span>
+            <input type="text" asp-for="email" class="form-control" id="yourUsername">
+            <span asp-validation-for="email" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <label for="yourPassword" class="form-label">Password</label>
+        <input type="password" asp-for="password" class="form-control" id="yourPassword">
+        <span asp-validation-for="password" class="text-danger"></span>
+    </div>
+
+
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary w-100" type="submit">Login</button>
+    </div>
+</form>
+

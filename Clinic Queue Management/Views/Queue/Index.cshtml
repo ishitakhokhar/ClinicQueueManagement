@@ -1,0 +1,76 @@
+﻿@model List<Clinic_Queue_Management.Models.QueueModel>
+
+@{
+    Layout = "~/Views/Shared/_ReceptionLayout.cshtml";
+}
+
+<h2>Queue (manage)</h2>
+
+<form method="get">
+    <label>Date</label>
+    <input type="date" name="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+    <button type="submit">Load</button>
+</form>
+
+<br />
+
+<table border="1" cellpadding="10" style="width:100%; background:#f9f9f9;">
+    <tr>
+        <th>Token</th>
+        <th>Patient</th>
+        <th>Phone</th>
+        <th>Time Slot</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var q in Model)
+    {
+        <tr>
+            <td>@q.tokenNumber</td>
+            <td>@q.appointment?.patient?.name</td>
+            <td>@q.appointment?.patient?.phone</td>
+            <td>@q.queueDate.ToShortDateString()</td>
+
+            <td>
+                @if (q.status == "waiting")
+                {
+                    <span style="background:orange; padding:4px;">waiting</span>
+                }
+                else if (q.status == "in-progress")
+                {
+                    <span style="background:green; color:white; padding:4px;">in-progress</span>
+                }
+                else
+                {
+                    <span style="background:gray; color:white; padding:4px;">done</span>
+                }
+            </td>
+
+            <td>
+                @if (q.status == "waiting")
+                {
+                    <form asp-action="UpdateStatus" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@q.id" />
+                        <input type="hidden" name="status" value="in-progress" />
+                        <button style="background:green; color:white;">In Progress</button>
+                    </form>
+
+                    <form asp-action="UpdateStatus" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@q.id" />
+                        <input type="hidden" name="status" value="skipped" />
+                        <button>Skip</button>
+                    </form>
+                }
+                else if (q.status == "in-progress")
+                {
+                    <form asp-action="UpdateStatus" method="post">
+                        <input type="hidden" name="id" value="@q.id" />
+                        <input type="hidden" name="status" value="done" />
+                        <button>Done</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,32 @@
+﻿@model Clinic_Queue_Management.Models.PrescriptionModel
+
+<h2>Add Prescription</h2>
+
+<form method="post">
+
+    <input type="hidden" name="appointmentId" value="@ViewBag.AppointmentId" />
+
+    <h4>Medicine</h4>
+
+    Name:
+    <input name="medicines[0].name" />
+
+    Dosage:
+    <input name="medicines[0].dosage" />
+
+    Duration:
+    <input name="medicines[0].duration" />
+
+    <br /><br />
+
+    Notes:
+    <input asp-for="notes" />
+
+    <button type="submit">Save</button>
+
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <p>@ViewBag.Error</p>
+}

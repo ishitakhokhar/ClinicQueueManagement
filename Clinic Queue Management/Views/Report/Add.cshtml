@@ -1,0 +1,25 @@
+﻿@model Clinic_Queue_Management.Models.ReportModel
+
+<h2>Add Report</h2>
+
+<form method="post">
+
+    <input type="hidden" name="appointmentId" value="@ViewBag.AppointmentId" />
+
+    Diagnosis:
+    <input asp-for="diagnosis" />
+
+    Test Recommended:
+    <input asp-for="testRecommended" />
+
+    Remarks:
+    <input asp-for="remarks" />
+
+    <button type="submit">Save</button>
+
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <p>@ViewBag.Error</p>
+}

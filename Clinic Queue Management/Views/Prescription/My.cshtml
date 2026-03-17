@@ -1,0 +1,27 @@
+﻿@model List<Clinic_Queue_Management.Models.PrescriptionModel>
+
+<h2>My Prescriptions</h2>
+
+@if (Model.Count == 0)
+{
+    <p>No prescriptions found</p>
+}
+
+@foreach (var p in Model)
+{
+    <div style="border:1px solid black; padding:10px; margin:10px;">
+        <p><b>Doctor:</b> @p.doctor?.name</p>
+        <p><b>Date:</b> @p.appointment?.appointmentDate.ToShortDateString()</p>
+        <p><b>Time:</b> @p.appointment?.timeSlot</p>
+
+        <p><b>Medicines:</b></p>
+        <ul>
+            @foreach (var m in p.medicines)
+            {
+                <li>@m.name - @m.dosage (@m.duration)</li>
+            }
+        </ul>
+
+        <p><b>Notes:</b> @p.notes</p>
+    </div>
+}

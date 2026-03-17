@@ -1,0 +1,22 @@
+﻿@model List<Clinic_Queue_Management.Models.AppointmentModel>
+
+<h2>My Appointments</h2>
+
+<table border="1">
+    <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Token</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.appointmentDate.ToShortDateString()</td>
+            <td>@item.timeSlot</td>
+            <td>@item.status</td>
+            <td>@item.queueEntry?.tokenNumber</td>
+        </tr>
+    }
+</table>

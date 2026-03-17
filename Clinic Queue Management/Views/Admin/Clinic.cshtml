@@ -1,0 +1,23 @@
+﻿@model Clinic_Queue_Management.Models.ClinicModel
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>My Clinic</h2>
+
+<div style="border:1px solid black; padding:15px; width:400px;">
+
+    <p><b>Clinic Name:</b> @Model.name</p>
+
+    <p><b>Clinic Code:</b> @Model.code</p>
+
+    <hr />
+
+    <p><b>Total Users:</b> @Model.userCount</p>
+
+    <p><b>Total Appointments:</b> @Model.appointmentCount</p>
+
+    <p><b>Total Queue:</b> @Model.queueCount</p>
+
+</div>

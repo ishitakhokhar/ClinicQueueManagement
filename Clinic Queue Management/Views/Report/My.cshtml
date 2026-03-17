@@ -1,0 +1,20 @@
+﻿@model List<Clinic_Queue_Management.Models.ReportModel>
+
+<h2>My Reports</h2>
+
+@if (Model.Count == 0)
+{
+    <p>No reports available</p>
+}
+
+@foreach (var r in Model)
+{
+    <div style="border:1px solid black; padding:10px; margin:10px;">
+        <p><b>Doctor:</b> @r.doctor?.name</p>
+        <p><b>Date:</b> @r.appointment?.appointmentDate.ToShortDateString()</p>
+
+        <p><b>Diagnosis:</b> @r.diagnosis</p>
+        <p><b>Test Recommended:</b> @r.testRecommended</p>
+        <p><b>Remarks:</b> @r.remarks</p>
+    </div>
+}

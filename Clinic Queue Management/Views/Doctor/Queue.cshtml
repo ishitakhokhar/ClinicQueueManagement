@@ -1,0 +1,43 @@
+﻿@model List<Clinic_Queue_Management.Models.DoctorQueueModel>
+
+@{
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+}
+
+<h2>Today's Queue</h2>
+
+@if (Model.Count == 0)
+{
+    <p>No patients in queue</p>
+}
+
+<table border="1" cellpadding="10" style="width:100%; background:#f9f9f9;">
+    <tr>
+        <th>Token</th>
+        <th>Patient</th>
+        <th>Status</th>
+        <th>Appointment ID</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var q in Model)
+    {
+        <tr>
+            <td>@q.tokenNumber</td>
+            <td>@q.patientName</td>
+
+            <td>
+                <span style="background:#ffeeba; padding:4px 8px; border-radius:5px;">
+                    @q.status
+                </span>
+            </td>
+
+            <td>@q.appointmentId</td>
+
+            <td>
+                <a href="/Prescription/Add?appointmentId=@q.appointmentId">Add Medicine</a>
+                <a href="/Report/Add?appointmentId=@q.appointmentId">Add Report</a>
+            </td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,61 @@
+﻿@model List<Clinic_Queue_Management.Models.AdminUserModel>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Add receptionist, doctor, or patient</h2>
+
+<form method="post" asp-action="CreateUser">
+
+    <div style="display:flex; gap:10px; margin-bottom:10px;">
+        <input name="name" placeholder="Name" required />
+        <input name="email" placeholder="Email" required />
+    </div>
+
+    <div style="display:flex; gap:10px; margin-bottom:10px;">
+        <input name="password" placeholder="Password" type="password" required />
+
+        <select name="role">
+            <option value="patient">Patient</option>
+            <option value="receptionist">Receptionist</option>
+            <option value="doctor">Doctor</option>
+        </select>
+
+        <input name="phone" placeholder="Phone (optional)" />
+    </div>
+
+    <button type="submit">Add User</button>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+<hr />
+
+<h3>Users in this clinic</h3>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Phone</th>
+    </tr>
+
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.name</td>
+            <td>@u.email</td>
+            <td>
+                <span style="background:#e0f0ff; padding:3px 6px; border-radius:5px;">
+                    @u.role
+                </span>
+            </td>
+            <td>@u.phone</td>
+        </tr>
+    }
+</table>

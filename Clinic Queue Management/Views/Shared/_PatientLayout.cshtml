@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Panel</title>
+</head>
+<body style="margin:0; font-family:Arial;">
+
+    <div style="background:#1f6f5f; padding:15px; color:white; display:flex; justify-content:space-between;">
+
+        <div>
+            <b>Clinic Queue</b>
+            <span style="margin-left:10px;">@User.Identity.Name</span>
+            <span style="background:#ddd; color:black; padding:3px 6px; border-radius:5px;">patient</span>
+        </div>
+
+        <div>
+            <a href="/Patient/Dashboard" style="color:white; margin-right:15px;">Dashboard</a>
+            <a href="/Appointment/Book" style="color:white; margin-right:15px;">Book Appointment</a>
+            <a href="/Appointment/MyAppointments" style="color:white; margin-right:15px;">My Appointments</a>
+            <a href="/Prescription/My" style="color:white; margin-right:15px;">My Prescriptions</a>
+            <a href="/Report/My" style="color:white; margin-right:15px;">My Reports</a>
+            <a href="/Auth/Logout" style="color:white;">Logout</a>
+        </div>
+
+    </div>
+
+    
+    <div style="padding:30px;">
+        @RenderBody()
+    </div>
+
+</body>
+</html>

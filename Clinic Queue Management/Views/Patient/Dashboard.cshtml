@@ -1,0 +1,26 @@
+﻿@{
+    Layout = "~/Views/Shared/_PatientLayout.cshtml";
+}
+
+<h2>Patient Dashboard</h2>
+
+<div style="border:1px solid #ddd; padding:20px; border-radius:10px; width:500px;">
+
+    <h3>Welcome</h3>
+
+    <p>
+        Use the menu to book an appointment, view your appointments,
+        prescriptions, or medical reports.
+    </p>
+
+    <div style="margin-top:15px;">
+        <a href="/Appointment/Book" style="padding:8px 15px; background:#1f6f5f; color:white; margin-right:10px;">Book Appointment</a>
+
+        <a href="/Appointment/MyAppointments" style="padding:8px 15px; background:#ddd; margin-right:10px;">My Appointments</a>
+
+        <a href="/Prescription/My" style="padding:8px 15px; background:#ddd; margin-right:10px;">My Prescriptions</a>
+
+        <a href="/Report/My" style="padding:8px 15px; background:#ddd;">My Reports</a>
+    </div>
+
+</div>
